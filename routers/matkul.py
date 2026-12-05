@@ -37,9 +37,19 @@ def detail(kode: str):
             detail="Mata kuliah tidak ditemukan"
         )
 
-@router.post("/matkul", response_model=MatkulOut,
+@router.post("", response_model=MatkulOut,
           status_code=201)
 def tambah(m: MatkulIn):
-    baru = {"id": len(DATA) + 1, **m.model_dump()}
+    for data in DATA:
+        if data["kode"] == m.kode:
+            raise HTTPException(
+                status_code=409,
+                detail="Kode mata kuliah sudah terdaftar"
+            )
+            
+    baru = {
+        "id": len(DATA) + 1, 
+        **m.model_dump()
+        }
     DATA.append(baru)
     return baru
