@@ -12,7 +12,7 @@ class PenggunaOut(BaseModel):
     id: int
     email: str
     
-@router.post("/pengguna", response_model=PenggunaOut,
+@router.post("", response_model=PenggunaOut,
           status_code=201)
 def daftar(p: PenggunaIn):
     baru = {
