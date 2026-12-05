@@ -22,7 +22,9 @@ def beranda():
     return {"pesan": "API KRS Berjalan"}
 
 
-
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"Halo, {nama}!"}
 
 
 
