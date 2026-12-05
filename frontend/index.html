@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,23 +8,85 @@
 <body>
     <h1>Manajemen Mata Kuliah</h1>
 
-    <button onclick="ambilData()">Tampilkan Mata Kuliah</button>
+    <h2>Tambah Mata Kuliah</h2>
 
-    <pre id="hasil">Klik tombol untuk mengambil data.</pre>
+    <form id="formMatkul">
+        <label>Kode:</label><br>
+        <input type="text" id="kode"><br>
+        <span id="error-kode" style="color:red"></span><br><br>
+
+        <label>Nama:</label><br>
+        <input type="text" id="nama"><br>
+        <span id="error-nama" style="color:red"></span><br><br>
+
+        <label>SKS:</label><br>
+        <input type="number" id="sks"><br>
+        <span id="error-sks" style="color:red"></span><br><br>
+
+        <button type="submit">Tambah</button>
+    </form>
+
+    <p id="pesan"></p>
+
+    <hr>
+
+    <h2>Daftar Mata Kuliah</h2>
+    <button onclick="ambilData()">Tampilkan Mata Kuliah</button>
+    <pre id="hasil"></pre>
 
     <script>
-        async function ambilData() {
-            try {
-                const response = await fetch("http://127.0.0.1:8000/matkul");
-                const data = await response.json();
+        const API = "http://127.0.0.1:8000/matkul";
 
-                document.getElementById("hasil").textContent =
-                    JSON.stringify(data, null, 2);
-            } catch (error) {
-                document.getElementById("hasil").textContent =
-                    "Gagal mengambil data: " + error;
-            }
+        async function ambilData() {
+            const response = await fetch(API);
+            const data = await response.json();
+
+            document.getElementById("hasil").textContent =
+                JSON.stringify(data, null, 2);
         }
+
+        document.getElementById("formMatkul")
+        .addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            document.querySelectorAll("span").forEach(el => {
+                el.textContent = "";
+            });
+
+            document.getElementById("pesan").textContent = "";
+
+            const data = {
+                kode: document.getElementById("kode").value,
+                nama: document.getElementById("nama").value,
+                sks: Number(document.getElementById("sks").value)
+            };
+
+            const response = await fetch(API, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const hasil = await response.json();
+
+            if (response.status === 422) {
+                hasil.detail.forEach(error => {
+                    const field = error.loc.at(-1);
+                    document.getElementById("error-" + field).textContent =
+                        error.msg;
+                });
+            } else if (response.ok) {
+                document.getElementById("pesan").textContent =
+                    "Mata kuliah berhasil ditambahkan!";
+                document.getElementById("formMatkul").reset();
+                ambilData();
+            } else {
+                document.getElementById("pesan").textContent =
+                    hasil.detail;
+            }
+        });
     </script>
 </body>
 </html>
