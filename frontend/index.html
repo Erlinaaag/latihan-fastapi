@@ -1,0 +1,30 @@
+ 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Manajemen Mata Kuliah</title>
+</head>
+<body>
+    <h1>Manajemen Mata Kuliah</h1>
+
+    <button onclick="ambilData()">Tampilkan Mata Kuliah</button>
+
+    <pre id="hasil">Klik tombol untuk mengambil data.</pre>
+
+    <script>
+        async function ambilData() {
+            try {
+                const response = await fetch("http://127.0.0.1:8000/matkul");
+                const data = await response.json();
+
+                document.getElementById("hasil").textContent =
+                    JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById("hasil").textContent =
+                    "Gagal mengambil data: " + error;
+            }
+        }
+    </script>
+</body>
+</html>
