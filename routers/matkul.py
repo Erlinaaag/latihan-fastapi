@@ -70,3 +70,14 @@ def ubah(kode: str, m: MatkulIn):
             detail="Mata Kuliah tidak di temukan"
             
         )
+    
+@router.delete("/{kode}", status_code=204)
+def hapus(kode: str):
+    for i, data in enumerate(DATA):
+        if data["kode"] == kode:
+            DATA.pop(i)
+            return
+    raise HTTPException(
+        status_code=404,
+        detail="Mata Kuliah tidak ditemukan"
+    )
