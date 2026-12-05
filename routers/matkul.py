@@ -53,3 +53,20 @@ def tambah(m: MatkulIn):
         }
     DATA.append(baru)
     return baru
+
+@router.put("/{kode}", response_model=MatkulOut)
+def ubah(kode: str, m: MatkulIn):
+    for i, data in enumerate(DATA):
+        if data["kode"] == kode:
+            baru = {
+                "id": data.get("id", i + 1),
+                **m.model_dump()
+            }
+            DATA[i] = baru
+            return baru
+        
+    raise HTTPException(
+            status_code=404,
+            detail="Mata Kuliah tidak di temukan"
+            
+        )
