@@ -1,4 +1,4 @@
-from sqlalchemy import String, Text
+from sqlalchemy import String, Text, Integer
 from sqlalchemy.orm import Mapped, mapped_column
 from .database import Base
 
@@ -8,5 +8,6 @@ class Matkul(Base):
     kode:    Mapped[str] = mapped_column(String(12), unique=True)
     nama:    Mapped[str] = mapped_column(Text)
     sks:     Mapped[int]
+    semester: Mapped[int | None] = mapped_column(Integer, nullable=True)
    
      
